@@ -1,0 +1,166 @@
+﻿UNIVERSITI MALAYSIA TERENGGANU (UMT)
+FAKULTI SAINS KOMPUTER DAN MATEMATIK (FSKM)
+CSM3114: FRAMEWORK BASED MOBILE APPLICATION DEVELOPMENT
+FINAL PROJECT PROPOSAL
+Project Title
+EcoDrop: A Mobile App for Community Recycling Management and Urban Carbon Reduction Supporting SDG 11
+SDG Theme
+SDG 11: Sustainable Cities and Communities
+Student Name
+Adam Muqri bin Hasni Kusaidi
+Matric Number
+S76957
+Submission Date
+Week 10
+1. Problem Statement and SDG Link
+Problem Statement
+Rapid urbanization and growing university campus populations generate substantial daily municipal solid waste, yet community recycling rates remain low due to two primary barriers: fragmented access to verified municipal recycling drop-off points and a lack of visible feedback on community environmental impact. Many urban residents and students in Kuala Nerus and Kuala Terengganu are willing to segregate plastics, paper, metal, glass, and e-waste, but struggle to identify nearby collection centers, operating schedules, and accepted material categories. Furthermore, existing waste disposal routines do not quantify how individual and neighborhood recycling efforts contribute to reducing urban carbon emissions, resulting in low long-term civic participation.
+Target Users
+Primary Users: 
+University students (such as UMT students) and urban residents in Kuala Terengganu seeking a convenient directory of nearby recycling centers and a personal carbon reduction tracker.
+Secondary Users: 
+Municipal waste collection operators, campus sustainability clubs, and local recycling hubs aiming to improve drop-off visibility and foster sustainable neighborhood habits.
+Link to Sustainable Development Goal (SDG 11)
+This project directly supports SDG 11: Sustainable Cities and Communities, specifically Target 11.6, which aims to reduce the adverse per capita environmental impact of cities by paying special attention to municipal and other waste management. By connecting urban and campus residents with accessible recycling infrastructure and quantifying community-wide carbon dioxide equivalent (CO2e) savings, EcoDrop promotes cleaner neighborhoods, sustainable urban living, and active civic participation.
+2. Objectives and Scope
+Project Objectives
+Objective 1: 
+To design and develop a cross-platform mobile application using the Flutter framework that enables urban and campus communities to locate verified recycling centers and record recycling activities.
+Objective 2: 
+To implement an automated Carbon Footprint Reduction Calculator that converts logged recyclable weights (plastic, paper, glass, metal, and e-waste) into estimated CO2 emissions saved.
+Objective 3: 
+To evaluate the technical usability and business sustainability of the mobile solution in supporting community waste management under SDG 11.
+Project Scope
+Technology Stack: 
+Built using the Flutter framework (Dart) integrated with Firebase Authentication and Cloud Firestore for real-time cloud storage.
+Geographical Coverage: 
+Initial center directory covers municipal recycling drop-off hubs, campus collection points, and buy-back centers across Kuala Nerus and Kuala Terengganu.
+Core Modules: 
+Secure user authentication, filterable recycling center directory, detailed center profiles, validated recycling log forms (Create, Read, Update, Delete), personal and community CO2 savings dashboard, and eco-achievement badges.
+System Limitations: 
+The prototype excludes live turn-by-turn GPS vehicle routing and monetary payment gateways for commercial buy-back payouts.
+3. Framework Analysis
+To deliver a responsive, maintainable, and scalable mobile application within the semester timeline, Flutter was selected as the primary development framework over React Native. Table 1 compares both frameworks across key technical dimensions.
+Evaluation Criteria
+Flutter (Selected)
+React Native (Alternative)
+Programming Language
+Dart (strongly typed, ahead-of-time compiled to native ARM code).
+JavaScript / TypeScript (relies on a JS bridge/JSI to invoke native modules).
+UI Consistency
+Uses its own Skia/Impeller rendering engine, ensuring uniform Material widgets across Android and iOS.
+Relies on native OEM UI components, which can cause visual differences across OS versions.
+Runtime Performance
+Smooth 60-120 fps rendering without bridge overhead, suitable for dynamic dashboards and progress bars.
+Good performance, though frequent state updates and animations may incur bridge latency.
+Development Productivity
+Stateful Hot Reload preserves application state while allowing instant UI iteration.
+Fast Refresh is supported, but native module linking often requires extra configuration.
+Backend & State Ecosystem
+Official FlutterFire plugins (firebase_auth, cloud_firestore) and clean Provider state management.
+Relies on third-party community packages (@react-native-firebase) and external state libraries.
+Justification: 
+Flutter is the optimal framework for EcoDrop because its rich widget tree architecture simplifies building validated multi-field forms, dynamic ListView and GridView components, and real-time carbon tracking indicators from a single codebase.
+4. Proposed Features and App Design
+4.1 Feature List Mapped to Screens (11 Screens)
+EcoDrop fulfills the minimum 10-screen requirement through 11 integrated screens covering authentication, center discovery, activity logging, and community gamification:
+1. Splash Screen: 
+Displays the EcoDrop logo and verifies active Firebase Auth session state.
+2. Login Screen: 
+Allows existing users to sign in with email and password using validated form inputs.
+3. Register Screen: 
+Enables new users to register (Full Name, Email, District, Password) with input validation.
+4. Home Dashboard Screen: 
+Displays personal and community CO2 saved (kg), monthly target progress bar, and quick-log shortcut.
+5. Recycling Centers List Screen: 
+Provides a searchable and filterable ListView of local recycling centers by material category.
+6. Center Details Screen: 
+Displays full center details (address, operating hours, accepted materials, contact) and direct log button.
+7. Add Recycling Log Screen: 
+Validated form allowing users to select material type, input weight (kg), select drop-off center, and preview CO2 saved.
+8. Recycling History Screen: 
+Chronological ListView of the user's logged drop-offs with edit and delete controls.
+9. Edit Recycling Log Screen: 
+Pre-populated validated form to modify material type, weight, or center of an existing entry.
+10. Eco-Badges & Guide Screen: 
+Displays a GridView of earned community sustainability badges alongside a recyclable sorting reference guide.
+11. Profile & Settings Screen: 
+Displays user account profile, cumulative environmental statistics, app preferences, and logout action.
+4.3 Navigation Flow
+EcoDrop combines a Bottom Navigation Bar for primary top-level navigation (Home, Centers, History, Profile) with a Navigation Drawer for secondary modules (Eco-Badges & Guide, About EcoDrop) and Navigator.push/pop routing for detail and form screens:
+[Splash Screen]
+   ├── (Unauthenticated) ──> [Login Screen] <──> [Register Screen]
+   └── (Authenticated)   ──> [Main Shell: Bottom Navigation Bar & Drawer]
+                                 ├── Tab 1: [Home Dashboard] ──> [Add Recycling Log]
+                                 ├── Tab 2: [Centers List] ───> [Center Details] ──> [Add Log]
+                                 ├── Tab 3: [Recycling History] ──> [Edit Recycling Log]
+                                 ├── Tab 4: [Profile & Settings] ──> (Logout to Login)
+                                 └── Drawer: [Eco-Badges & Sorting Guide]
+4.4 Technical Plan
+Forms with Validation: 
+Implemented on Login, Register, Add Log, and Edit Log screens using Form and TextFormField with GlobalKey<FormState> to validate non-empty fields, email syntax, password length (>= 6 chars), and positive numeric weight (> 0 kg).
+Dynamic Lists (ListView / GridView): 
+ListView.builder renders the filterable recycling centers directory and chronological recycling history, while GridView.count displays unlocked community eco-badges.
+State Management (Provider): 
+ChangeNotifierProvider and Consumer widgets from the provider package synchronize user authentication state, search/category filters, and live CO2 totals across screens.
+Firebase Authentication & Firestore CRUD: 
+firebase_auth handles email/password registration and login, while cloud_firestore supports full CRUD operations: creating logs, reading user-filtered logs and center directories, updating log weights/materials, and deleting entries.
+Planned Flutter Packages: 
+firebase_core, firebase_auth, cloud_firestore, provider, intl, and google_fonts.
+4.5 Data Plan (Cloud Firestore Schema)
+Collection Name
+Document ID
+Main Fields & Data Types
+users
+userId (Auth UID)
+userId (String), fullName (String), email (String), district (String), totalCo2Saved (Double), createdAt (Timestamp)
+recycling_centers
+centerId (Auto ID)
+centerId (String), name (String), address (String), district (String), operatingHours (String), acceptedMaterials (Array<String>), contactNumber (String)
+recycling_logs
+logId (Auto ID)
+logId (String), userId (String), centerId (String), centerName (String), materialType (String), weightKg (Double), co2SavedKg (Double), createdAt (Timestamp)
+4.6 Innovation
+Unlike static waste directory apps, EcoDrop features a Community Carbon Equivalence Engine that applies material-specific emission factors (e.g., 1 kg of recycled aluminum saves ~9.0 kg CO2e; 1 kg of PET plastic saves ~1.5 kg CO2e) and aggregates both personal and neighborhood totals. Abstract weight metrics are converted into relatable urban equivalents (e.g., 'Equivalent to planting 3 urban trees'), motivating sustained community participation.
+5. Project Plan
+The development, testing, and documentation of EcoDrop will be executed systematically over a 6-week schedule from Week 9 to Week 14. Table 2 details the project phases, key deliverables, target duration, and completion milestones.
+Phase
+Milestone
+Timeline
+Key Tasks & Activities
+Deliverable / Output
+Phase 1
+Design & Proposal
+Week 9 – Week 10
+(2 Weeks)
+Define SDG 11 scope and user requirements; design 11 low-fidelity UI wireframes; structure Cloud Firestore collections and navigation flow.
+Approved Final Project Proposal (5%)
+Phase 2
+Core App Development
+Week 11 – Week 12
+(2 Weeks)
+Initialize Flutter project; integrate Firebase Authentication; implement Provider state management; build all 11 screens, validated forms, and Firestore CRUD operations.
+Working Flutter Prototype (Alpha)
+Phase 3
+Testing & Refinement
+Week 13
+(1 Week)
+Conduct unit and functional testing on input validation, carbon calculation accuracy, and CRUD synchronization; refine UI responsiveness across screen sizes.
+Verified Bug-Free Application
+Phase 4
+Technical & Business Reports
+Week 13 – Week 14
+(1.5 Weeks)
+Compile Technical Report (Part A: architecture, widget tree, test cases) and Business Report (Part B: market analysis, weighted scoring, sustainability model).
+Final Project Report PDF (15%)
+Phase 5
+Final Demo & Submission
+Week 14
+(End of Sem)
+Record 1–5 minute YouTube demonstration video; package source code and PDF report into Project-CSM3114-MatricNo.zip; conduct live Q&A presentation.
+Final App & Live Demo (20%)
+References
+Google. (2025). Flutter architectural overview. Flutter Documentation. https://docs.flutter.dev/resources/architectural-overview
+Moroney, L. (2017). The definitive guide to Firebase: Build Android apps on Google's mobile platform. Apress.
+United Nations. (2015). Transforming our world: The 2030 Agenda for Sustainable Development (Goal 11: Make cities and human settlements inclusive, safe, resilient and sustainable). United Nations Department of Economic and Social Affairs. https://sdgs.un.org/goals/goal11
+U.S. Environmental Protection Agency (EPA). (2023). Documentation for greenhouse gas emission and energy factors used in the Waste Reduction Model (WARM). Office of Resource Conservation and Recovery.

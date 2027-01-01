@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "189352754151",
+    "project_id": "ecodrop-bd447",
+    "storage_bucket": "ecodrop-bd447.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:189352754151:android:5a3734b3f905ca6e6ddb42",
+        "android_client_info": {
+          "package_name": "com.example.ecodrop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiz-H3rwXQE_DzvWoro78snP_7Ud-FRVs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
